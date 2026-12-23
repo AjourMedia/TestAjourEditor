@@ -3,7 +3,13 @@ using UIKit;
 
 namespace TestAjourEditor
 {
-    [Register("AppDelegate")]
+	[Register("SceneDelegate")]
+	public class SceneDelegate : MauiUISceneDelegate
+	{
+	}
+
+
+	[Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate
     {
         protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();

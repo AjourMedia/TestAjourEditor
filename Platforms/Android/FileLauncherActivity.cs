@@ -57,31 +57,7 @@ namespace Reporter
 				}
 			}
 
-			string? filename = null;
-			DateTime created = DateTime.MinValue;
-			DateTime modified = DateTime.MinValue;
-			string[] projection =
-			{
-					MediaStore.IMediaColumns.DisplayName,
-					MediaStore.IMediaColumns.DateTaken,
-					MediaStore.IMediaColumns.DateModified
-				};
-			using (ICursor metaCursor = ContentResolver.Query(uri, projection, null, null, null))
-			{
-				if (metaCursor != null && metaCursor.MoveToFirst())
-				{
-					filename = metaCursor.GetString(0);
-					created = DateTimeOffset.FromUnixTimeSeconds(metaCursor.GetLong(1) / 1000).DateTime;
-					modified = DateTimeOffset.FromUnixTimeSeconds(metaCursor.GetLong(2) / 1000).DateTime;
-				}
-			}
-
-			FileObj fileobj = new FileObj(
-				filename!,
-				fileData.Length,
-				created,
-				modified,
-				uri.ToString());
+			AppBuilder.FileLauncher = true;
 
 			Context context = Platform.AppContext;
 			PackageManager packageManager = context.PackageManager;
@@ -94,8 +70,7 @@ namespace Reporter
 			// If not already running.., then wait for Editor to be loaded.
 			while (!AjourEditor.IsStarted)
 				await Task.Delay(500);
-			AppBuilder.FileLauncher = true;
-			WeakReferenceMessenger.Default.Send(new NotificationModel("FileLauncher", fileData, fileobj));
+			WeakReferenceMessenger.Default.Send(new NotificationModel("FileLauncher", uri.ToString(), fileData));
 		}
 	}
 }

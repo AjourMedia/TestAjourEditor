@@ -1,4 +1,5 @@
-﻿using Ajour.EditorLib.ViewModels;
+﻿using Ajour.EditorLib;
+using Ajour.EditorLib.ViewModels;
 
 namespace TestAjourEditor
 {
@@ -61,6 +62,10 @@ namespace TestAjourEditor
 					}
 				}
 
+				AjourEditor ajourEditor = IPlatformApplication.Current.Application?.Handler?.GetService<AjourEditor>()!;
+				ajourEditor.Connect();
+
+				// Optional: Set the initial text content of the editor
 				AjourEditorViewModel viewModel = Microsoft.Maui.Controls.Application.Current.Handler.GetService<AjourEditorViewModel>();
 				viewModel.m_email_to = "post@ajourpanorama.com";
 				viewModel.m_subject_to = "A message to Ajour Media/Morten Ellingsen";
@@ -82,6 +87,9 @@ namespace TestAjourEditor
 						Microsoft.Maui.Storage.Preferences.Set("Position", position);
 					}
 				}
+
+				AjourEditor ajourEditor = IPlatformApplication.Current.Application?.Handler?.GetService<AjourEditor>()!;
+				ajourEditor.Disconnect();
 			};
 			
 			return window;

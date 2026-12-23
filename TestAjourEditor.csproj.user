@@ -1,40 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
+    <ActiveDebugProfile>Windows Machine</ActiveDebugProfile>
     <IsFirstTimeProjectOpen>False</IsFirstTimeProjectOpen>
-    <ActiveDebugFramework>net10.0-ios</ActiveDebugFramework>
-    <ActiveDebugProfile>iPad Air 13-inch (M4) iOS 26.5</ActiveDebugProfile>
+    <ActiveDebugFramework>net11.0-windows10.0.26100.0</ActiveDebugFramework>
     <SelectedPlatformGroup>Simulator</SelectedPlatformGroup>
-    <DefaultDevice>iPad Air 13-inch (M4) iOS 26.5</DefaultDevice>
-    <TargetiOSDevice>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
-&lt;plist version="1.0"&gt;
-&lt;dict&gt;
-	&lt;key&gt;device&lt;/key&gt;
-	&lt;dict&gt;
-		&lt;key&gt;architecture&lt;/key&gt;
-		&lt;string&gt;ARMv6, ARMv7, ARMv7s, ARM64&lt;/string&gt;
-		&lt;key&gt;model&lt;/key&gt;
-		&lt;string&gt;iPhone10,6&lt;/string&gt;
-		&lt;key&gt;os-version&lt;/key&gt;
-		&lt;string&gt;16.7.5&lt;/string&gt;
-		&lt;key&gt;os&lt;/key&gt;
-		&lt;string&gt;iOS&lt;/string&gt;
-	&lt;/dict&gt;
-&lt;/dict&gt;
-&lt;/plist&gt;
-</TargetiOSDevice>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
-    <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
+    <DefaultDevice>iPhone 18 Pro iOS 27.3</DefaultDevice>
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetPlatformIdentifier)'=='iOS'">
     <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
     <PlatformTarget>arm64</PlatformTarget>
   </PropertyGroup>
-  <ItemGroup>
-    <None Update="Platforms\Windows\Package.appxmanifest">
-      <SubType>Designer</SubType>
-    </None>
-  </ItemGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-android|AnyCPU'">
+    <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
+  </PropertyGroup>
 </Project>

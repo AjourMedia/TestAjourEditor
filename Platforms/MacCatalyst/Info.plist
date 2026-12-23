@@ -9,10 +9,9 @@
 		<key>CFBundleIdentifier</key>
 		<string>no.ajourmedia.TestAjourEditor</string>
 		<key>CFBundleShortVersionString</key>
-		<string>3.1</string>
+		<string>4.1</string>
 		<key>CFBundleVersion</key>
-		<string>321</string>
-		<!-- https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/localization?view=net-maui-10.0 -->
+		<string>440</string>
 		<key>CFBundleLocalizations</key>
 		<array>
 			<string>no</string>
@@ -22,7 +21,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>en</string>
 		<key>NSHumanReadableCopyright</key>
-		<string>Ajour Media © 1991-2025</string>
+		<string>Ajour Media © 1991-2026</string>
 		<key>LSApplicationCategoryType</key>
 		<string>public.app-category.utilities</string>
 
@@ -160,6 +159,27 @@
 		<true/>
 		<key>UIApplicationSupportsPrintCommand</key>
 		<true/>
+
+		<key>UIApplicationSceneManifest</key>
+		<dict>
+			<key>UIApplicationSupportsMultipleScenes</key>
+			<false/>
+			<key>UISceneConfigurations</key>
+			<dict>
+				<key>UIWindowSceneSessionRoleApplication</key>
+				<array>
+					<dict>
+						<key>UISceneConfigurationName</key>
+						<string>__MAUI_DEFAULT_SCENE_CONFIGURATION__</string>
+						<key>UISceneDelegateClassName</key>
+						<string>SceneDelegate</string>
+					</dict>
+				</array>
+			</dict>
+		</dict>
+
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 
 		<!-- iCloud container comes here -->
 	</dict>

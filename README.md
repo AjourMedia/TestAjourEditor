@@ -23,6 +23,11 @@ Mac> open /Users/admin/Library/Caches/Xamarin (**Obsolete**)<br />
 Mac> open /Users/admin/Library/Caches/maui (**new location** .NET 10.0)<br />
 Mac> open /usr/local/share/dotnet/library-packs <br />(local store to put **Ajour.EditorLib.nupkg**)<br />
 
+iOS Simulator fix:
+On iOS 27 Simulator runtimes, iCloud Drive can fail to enable or immediately prompt to turn off.
+xcrun simctl list devices booted
+xcrun simctl spawn FDA1ED43-87F0-4BC2-8575-E865D850AD73 defaults write com.apple.bird simulator-user-approved -bool true
+
 #### <ins>v1.8.60</ins>
 - Cross-platform support for Windows, MacOS, iOS, and Android.<br />
 - File menu with options for new, open, save, save as, and export.<br
@@ -74,6 +79,11 @@ Mac> open /usr/local/share/dotnet/library-packs <br />(local store to put **Ajou
 - Fixed .docx problem.<br />
 #### <ins>v3.1.321</ins>
 - Bug fixes and stability improvements based on initial user feedback.<br />
+#### <ins>v3.5.326</ins>
+- Bug fixes and stability improvements based on initial user feedback.<br />
+#### <ins>v4.1.438</ins>
+- DotNet 11.0 implemented.
+- SpeechToText now continuously listens and converts speech to text in real time.
 <br />
 
 ##### <ins>Windows 11</ins>
@@ -103,6 +113,20 @@ Mac> open /usr/local/share/dotnet/library-packs <br />(local store to put **Ajou
 5.a remove sample source
 6. Build and run
 
+dotnet --version
+# Should be ≥ 11.0.101
+
+sw_vers
+xcodebuild -version
+# Should be ≥ 27.2
+
+Sometimes MSBuild caches old SDK references:
+dotnet clean
+dotnet workload restore
+dotnet build
+
+Or clear the MSBuild cache:
+dotnet workload install --force
 
 #### <ins>Customize your own appearance:</ins>
 ```xhtml
@@ -169,11 +193,17 @@ namespace TestAjourEditor
 ##### <ins>Android requirements:</ins>
 ```xhtml
 XML
-<!-- Required for printer and email -->
-<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+</queries>
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<!-- Request microphone permission -->
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
 <queries>
 <intent>
 <action android:name="android.media.action.IMAGE_CAPTURE" />
+</intent>
+<intent>
 <action android:name="android.intent.action.SENDTO" />
 <data android:scheme="mailto" />
 </intent>
@@ -250,15 +280,17 @@ Now implemented automatically. No further action required.
 ##### <ins>Android: App-to-App Deep Link support.</ins>
 - Verify exist else create: Android/Resources/layout/main.xml
 ```xhtml
-<activity android:name=".FileLauncher" android:exported="true">
-	<intent-filter>
-		<action android:name="android.intent.action.VIEW" />
-		<category android:name="android.intent.category.DEFAULT" />
-		<data android:scheme="content" />
-		<data android:host="*" />
-		<data android:pathPattern=".*\\.rtf" />
-		<data android:mimeType="text/rtf" />
-	</intent-filter>
+<activity android:name="no.ajourmedia.reporter.FileLauncherActivity" android:exported="true">
+<intent-filter>
+<action android:name="android.intent.action.VIEW" />
+<category android:name="android.intent.category.DEFAULT" />
+<data android:scheme="content" />
+<data android:host="*" />
+<data android:pathPattern=".*\\.(rtf|docx)" />
+<data android:pathSuffix=".rtf" android:mimeType="text/rtf" />
+<data android:pathSuffix=".rtf" android:mimeType="application/rtf" />
+<data android:pathSuffix=".docx" android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+</intent-filter>
 </activity>
 </queries>
 ```

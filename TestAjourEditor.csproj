@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.26100.0</TargetFrameworks>
+		<TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.26100.0</TargetFrameworks>
 
 		<OutputType>Exe</OutputType>
 		<UseMaui>true</UseMaui>
@@ -12,9 +12,9 @@
 		<LangVersion>preview</LangVersion>
 		<PlatformTarget>AnyCPU</PlatformTarget>
 
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">18.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">18.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">31.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">26.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">26.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">33.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.22621.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.22621.0</TargetPlatformMinVersion>
 	</PropertyGroup>
@@ -25,32 +25,31 @@
 		<ApplicationTitle>$(Title)</ApplicationTitle>
 		<Product>$(Title)</Product>
 		<PackageProjectUrl>https://www.ajourmedia.no</PackageProjectUrl>
-		<PackageReleaseNotes>[15. aug 2026] Maui 10.0.400.1, Mono 10.0.11, iOS 26.5.10315, MacOS 26.5.10315, Android 36.1.69 16KB, Windows 10.0.26200.</PackageReleaseNotes>
+		<PackageReleaseNotes>[17. dec 2026] Build 18.12.4-1.26569.104+d203efbcc, Maui 11.0.101.2, .NET 11.0.1, iOS 27.3.11109, MacOS 27.3.11109, Android 37.2.65 16KB</PackageReleaseNotes>
 		<Copyright>© 1991 - 2026 Ajour Media AS. With all rights.</Copyright>
 		<Company>Ajour Media AS</Company>
 		<Authors>Ajour Media Team</Authors>
-		<Description>Redaksjonelt verktøy for å produsere artikler og reportasjer til bruk i aviser, nettaviser, TV eller radio.</Description>
 		<ApplicationIcon>app.ico</ApplicationIcon>
-		<PackageIcon>ajour_logo.png</PackageIcon>
-		<PackageTags>journalistikk verktøy; reportasje verktøy; avispublisering verktøy; redaksjonelt program; mediaproduksjon programvare; nettavis redaksjonell programvare; artikkel produksjon</PackageTags>
 	</PropertyGroup>
 
 	<!-- App Identifier -->
 	<PropertyGroup>
 		<RootNamespace>TestAjourEditor</RootNamespace>
-		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<AnalysisLevel>preview</AnalysisLevel>
-		<Version>3.1.321</Version>
-		<ApplicationVersion>3</ApplicationVersion>
+		<Version>4.1.440</Version>
+		<ApplicationVersion>4</ApplicationVersion>
 		<ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
 		<NoWarn>1701;1702;CS0168;CS0219;CS0414;CS1570;CS1587;CS8600;CS8602;CS8603;CS8604;CS8618;XC0103;XA0101;CS1591</NoWarn>
 		<DefineConstants>$(DefineConstants);MAUIAPP</DefineConstants>
 		<NeutralLanguage>en</NeutralLanguage>
 		<DefaultLanguage>en</DefaultLanguage>
-	</PropertyGroup>
-
-	<PropertyGroup>
 		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+		<RunAnalyzersDuringLiveAnalysis>False</RunAnalyzersDuringLiveAnalysis>
+		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
+		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+		<ILLinkTreatWarningsAsErrors>false</ILLinkTreatWarningsAsErrors>
+		<ValidateXcodeVersion>true</ValidateXcodeVersion>
+		<MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -79,43 +78,44 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Ajour.EditorLib" Version="3.1.321" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.90" />
-		<PackageReference Include="CommunityToolkit.Maui" Version="15.0.0" />
-		<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="10.0.0" />
+		<PackageReference Include="Ajour.EditorLib" Version="4.1.440" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="18.0.0" />
+		<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="13.0.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.11" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.11" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.11" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Configuration" Version="10.0.11" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.11" />
-		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.11" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Configuration" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.1" />
 	</ItemGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)'=='Debug|net10.0-android'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)'=='Debug|net11.0-android'">
 		<RuntimeIdentifier>android-arm64</RuntimeIdentifier>
 		<AndroidManifestApplicationPackageName>no.ajourmedia.TestAjourEditor</AndroidManifestApplicationPackageName>
 		<JavaMaximumHeapSize>2G</JavaMaximumHeapSize>
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+		<DebugType>portable</DebugType>
+		<AndroidEnableDebugger>true</AndroidEnableDebugger>
+		<AndroidEnableFastDeployment>true</AndroidEnableFastDeployment>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)'=='Debug|net10.0-ios'">
-		<RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
-		<!--<RuntimeIdentifier>ios-arm64</RuntimeIdentifier>-->
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)'=='Debug|net11.0-ios'">
 		<CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)'=='Debug|net10.0-maccatalyst'">
-		<RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)'=='Debug|net11.0-maccatalyst'">
 		<CodesignEntitlements>Platforms\MacCatalyst\Entitlements.plist</CodesignEntitlements>
+		<RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-windows'))">
 		<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
 	</PropertyGroup>
 	<PropertyGroup Condition="$(TargetFramework.Contains('-windows')) and '$(Configuration)' == 'Debug'">
-		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
-		<Platforms>x64;ARM64</Platforms>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<UseWinUI>True</UseWinUI>
 		<WindowsPackageType>None</WindowsPackageType>
 		<PublishSingleFile>True</PublishSingleFile>
