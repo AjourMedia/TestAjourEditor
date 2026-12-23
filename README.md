@@ -12,21 +12,21 @@
 ###### <ins>Planner:</ins> Advanced graphic tools to produce layout for publishing to multiple publishing channels, pdf, rtf, html, social media and different types of xml formatting adapted to the editorial team you are associated with.
 
 #### <ins>TODO:</ins>
-Xcode Version **26.5** (17F42)<br />
+Xcode Version **27.3** (27C47)<br />
 Xcode->Settings->Components:<br />
-Verify installed = macOS 26.5 (**25F70**) SDK (Built-in)<br />
-If not installed, install iOS 26.5 (**23F73**) SDK + iOS 26.5 (23F77) Simulator.<br />
-Android simulator API **36.1.69**, arm64 v8a, **16KB** Page Size.<br />
-Mac> sudo dotnet workload update (verify MAUI **10.0.301**)<br />
-Windows> dotnet workload update (verify MAUI **10.0.301.1**)<br />
+Verify installed = macOS 27.3 (**26C57**) SDK (Built-in)<br />
+If not installed, install iOS 27.3 (**24C60**) SDK + iOS 27.3 (**24C64**) Simulator.<br />
+Android simulator API **37.2.65**, arm64 v8a, **16KB** Page Size.<br />
+Mac> sudo dotnet workload update (verify MAUI **11.0.101.2**)<br />
+Windows> dotnet workload update (verify MAUI **11.0.101.2**)<br />
 Mac> open /Users/admin/Library/Caches/Xamarin (**Obsolete**)<br />
-Mac> open /Users/admin/Library/Caches/maui (**new location** .NET 10.0)<br />
+Mac> open /Users/admin/Library/Caches/maui (**new location** .NET 11.0)<br />
 Mac> open /usr/local/share/dotnet/library-packs <br />(local store to put **Ajour.EditorLib.nupkg**)<br />
 
 iOS Simulator fix:
 On iOS 27 Simulator runtimes, iCloud Drive can fail to enable or immediately prompt to turn off.
 xcrun simctl list devices booted
-xcrun simctl spawn FDA1ED43-87F0-4BC2-8575-E865D850AD73 defaults write com.apple.bird simulator-user-approved -bool true
+xcrun simctl spawn **FDA1ED43-87F0-4BC2-8575-E865D850AD73** defaults write com.apple.bird simulator-user-approved -bool true
 
 #### <ins>v1.8.60</ins>
 - Cross-platform support for Windows, MacOS, iOS, and Android.<br />
@@ -82,7 +82,7 @@ xcrun simctl spawn FDA1ED43-87F0-4BC2-8575-E865D850AD73 defaults write com.apple
 #### <ins>v3.5.326</ins>
 - Bug fixes and stability improvements based on initial user feedback.<br />
 #### <ins>v4.1.438</ins>
-- DotNet 11.0 implemented.
+- **DotNet 11.0** implemented.
 - SpeechToText now continuously listens and converts speech to text in real time.
 <br />
 
